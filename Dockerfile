@@ -1,0 +1,4 @@
+FROM alpine:latest
+RUN apk add --no-cache ffmpeg bash
+COPY . .
+CMD ["sh", "stream.sh"]
