@@ -1,6 +1,9 @@
-#!/bin/bash
-while true
-do
-  ffmpeg -re -stream_loop -1 -i "https://www.dropbox.com/scl/fi/ql20cwvtnac2c7o133o7q/1.mp4?rlkey=t57gj78ysyxhodeol8sjdejfi&st=4w89uvna&dl=1" -i "https://www.dropbox.com/scl/fi/aeq6hwkv91zzmw1izg62p/sunds1.mp3?rlkey=m6w1g3jp9p04ftbykl2hd1ru2&st=2w7uiwvw&dl=1" -c:v copy -c:a aac -b:a 128k -map 0:v:0 -map 1:a:0 -shortest -f flv "rtmp://a.rtmp.youtube.com/live2/hrum-691u-wazh-cf1c-02pc"
-  sleep 3
-done
+sudo apt update && sudo apt install -y ffmpeg screen && screen -S twitch_trump bash -c 'while true; do \
+    ffmpeg -re -stream_loop -1 -i "trump.mp4" -i "sunds1.mp3" \
+    -vf "scale=1280:720,format=yuv420p" \
+    -c:v libx264 -preset ultrafast -tune stillimage -b:v 2500k -maxrate 2500k -bufsize 5000k \
+    -g 60 -c:a aac -b:a 128k -ar 44100 \
+    -map 0:v:0 -map 1:a:0 -shortest \
+    -f flv "rtmp://live.twitch.tv/app/live_1475833854_EllQt2F28GJksEFK4qMwXse0roUgeW"; \
+    sleep 5; \
+done'
